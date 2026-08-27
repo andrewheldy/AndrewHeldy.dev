@@ -25,3 +25,8 @@ scripts/sync-pelagos.sh ../pelagos
 ```
 
 (pass the path to your local Pelagos checkout if it's not a sibling directory)
+
+## Deployment
+
+Linked to Vercel project `andrewheldy.dev` (production branch: `main`). Any
+push to a non-production branch deploys a preview at its own URL.
