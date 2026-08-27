@@ -1,0 +1,135 @@
+:root {
+  --deep: #0a2f4f;
+  --shallow: #1c6fa8;
+  --sand: #e8d8a6;
+  --land: #4f8f5b;
+  --highland: #7a6a52;
+  --fog: #05070a;
+  --boat: #ffcf5c;
+  --ink: #eef4f8;
+  --panel: #0e1620;
+  --panel-border: #24313f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #060a0f;
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  display: flex;
+  justify-content: center;
+  padding: 24px 16px 48px;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  max-width: 640px;
+  width: 100%;
+}
+
+.hud {
+  width: 100%;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  padding: 14px 18px;
+}
+
+.hud h1 {
+  margin: 0 0 8px;
+  font-size: 1.4rem;
+  letter-spacing: 0.04em;
+}
+
+.hud-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+  font-size: 0.95rem;
+}
+
+.seed {
+  color: #8fa5b8;
+  font-family: monospace;
+  font-size: 0.85rem;
+}
+
+.controls input {
+  background: #101a24;
+  border: 1px solid var(--panel-border);
+  color: var(--ink);
+  border-radius: 6px;
+  padding: 5px 8px;
+  width: 140px;
+}
+
+.controls button {
+  background: #1c6fa8;
+  border: none;
+  color: white;
+  border-radius: 6px;
+  padding: 6px 14px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.controls button:hover {
+  background: #2a86c7;
+}
+
+.hint {
+  margin: 8px 0 0;
+  color: #8fa5b8;
+  font-size: 0.85rem;
+}
+
+canvas {
+  border-radius: 10px;
+  border: 1px solid var(--panel-border);
+  image-rendering: pixelated;
+  background: var(--fog);
+}
+
+.log {
+  width: 100%;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  padding: 12px 18px;
+}
+
+.log h2 {
+  font-size: 1rem;
+  margin: 0 0 8px;
+  color: #8fa5b8;
+  font-weight: 600;
+}
+
+.log ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.9rem;
+}
+
+.log li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: monospace;
+}
+
+.log li .status-complete {
+  color: #6fd68f;
+}
