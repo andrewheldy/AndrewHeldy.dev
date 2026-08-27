@@ -9,7 +9,9 @@ npm run dev
 
 ## Hidden `/games` page
 
-`/games` embeds the [Pelagos](https://github.com/andrewheldy/pelagos) game.
+`/games` embeds the [Pelagos](https://github.com/andrewheldy/pelagos) game —
+a small multiplayer sailing game with named servers and selectable starting
+eras (see that repo's README for how the multiplayer/era system works).
 It's intentionally not linked from the site's navigation or sitemap, and is
 excluded from search engines via `app/robots.ts` and a page-level `noindex`
 meta tag — it's reachable only if you go to the URL directly.

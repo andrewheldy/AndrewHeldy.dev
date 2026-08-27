@@ -13,8 +13,9 @@ if [ ! -f "$SRC/index.html" ]; then
   exit 1
 fi
 
-mkdir -p "$DEST/src"
+mkdir -p "$DEST/src/vendor"
 cp "$SRC/index.html" "$DEST/index.html"
 cp "$SRC/src/world.js" "$SRC/src/game.js" "$SRC/src/style.css" "$DEST/src/"
+cp "$SRC/src/vendor/supabase-js.js" "$DEST/src/vendor/supabase-js.js"
 
 echo "Synced Pelagos from $SRC into $DEST"

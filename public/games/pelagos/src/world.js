@@ -86,12 +86,56 @@ export const BIOMES = {
   HIGHLAND: "highland",
 };
 
-function classify(h) {
-  if (h < 0.35) return BIOMES.DEEP;
-  if (h < 0.48) return BIOMES.SHALLOW;
-  if (h < 0.53) return BIOMES.SAND;
-  if (h < 0.72) return BIOMES.LAND;
+// landBias shifts every threshold down at once: positive bias means less
+// height is needed to count as land, so higher biomes cover more of the map.
+function classify(h, landBias = 0) {
+  if (h < 0.35 - landBias) return BIOMES.DEEP;
+  if (h < 0.48 - landBias) return BIOMES.SHALLOW;
+  if (h < 0.53 - landBias) return BIOMES.SAND;
+  if (h < 0.72 - landBias) return BIOMES.LAND;
   return BIOMES.HIGHLAND;
+}
+
+// Eras a server can be started in. They only change generation parameters
+// (map size, how much land, how far a boat can see) — picked once when a
+// world is created, then locked in for everyone who joins it.
+export const ERAS = [
+  {
+    key: "discovery",
+    label: "Age of Discovery",
+    blurb: "Vast uncharted ocean. Islands are scarce and sightlines are narrow — real voyages of exploration.",
+    size: 64,
+    landBias: -0.05,
+    viewRadius: 3,
+  },
+  {
+    key: "sail",
+    label: "Age of Sail",
+    blurb: "The classic Pelagos balance: moderate seas, moderate land, a fair sightline.",
+    size: 48,
+    landBias: 0,
+    viewRadius: 4,
+  },
+  {
+    key: "steam",
+    label: "Steam & Steel",
+    blurb: "Denser archipelagos and busier waters — more land, tighter distances between ports.",
+    size: 40,
+    landBias: 0.05,
+    viewRadius: 4,
+  },
+  {
+    key: "modern",
+    label: "Modern Era",
+    blurb: "Modern instruments give you a much wider view of the sea as you sail.",
+    size: 56,
+    landBias: 0,
+    viewRadius: 6,
+  },
+];
+
+export function getEra(key) {
+  return ERAS.find((e) => e.key === key) ?? ERAS[1];
 }
 
 function isLandBiome(biome) {
@@ -150,9 +194,13 @@ export function generateWorldName(rand) {
 
 /**
  * Generates a deterministic Pelagos world for a given seed.
- * Same seed (number or string) always produces the same world.
+ * Same seed + same options (size, landBias) always produce the same world.
+ * The second argument accepts either a plain size (legacy) or an options object.
  */
-export function createWorld(seedInput, size = 48) {
+export function createWorld(seedInput, sizeOrOptions = 48) {
+  const options = typeof sizeOrOptions === "number" ? { size: sizeOrOptions } : sizeOrOptions;
+  const { size = 48, landBias = 0 } = options;
+
   const seedInt = seedToInt(seedInput ?? Date.now());
   const rand = mulberry32(seedInt);
   const heightField = fbmField(rand, size, 5);
@@ -161,7 +209,7 @@ export function createWorld(seedInput, size = 48) {
   const tiles = new Array(size * size);
   for (let i = 0; i < heightField.length; i++) {
     const h = heightField[i];
-    const biome = classify(h);
+    const biome = classify(h, landBias);
     counts[biome]++;
     tiles[i] = { h, biome, islandId: -1 };
   }

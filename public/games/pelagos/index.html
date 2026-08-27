@@ -9,28 +9,45 @@
 </head>
 <body>
   <div class="app">
-    <header class="hud">
+    <!-- Start screen: pick a server + (for new servers) an era, then join. -->
+    <section id="start-screen" class="panel">
       <h1>Pelagos</h1>
-      <div class="hud-row">
-        <span id="world-name">—</span>
-        <span id="world-seed" class="seed"></span>
-      </div>
-      <div class="hud-row">
-        <span id="islands-status">Islands discovered: 0 / 0</span>
-      </div>
-      <div class="hud-row controls">
-        <label for="seed-input">Seed</label>
-        <input id="seed-input" type="text" placeholder="random" />
-        <button id="new-world-btn">New World</button>
-      </div>
-      <p class="hint">Sail with arrow keys or WASD. Discover every island to complete the world.</p>
-    </header>
+      <p class="lede">Join a server to sail its world. Everyone on the same server shares one map.</p>
 
-    <canvas id="canvas" width="576" height="576"></canvas>
+      <label for="server-input">Server name</label>
+      <input id="server-input" type="text" value="Gaia.01" autocomplete="off" />
+      <p id="server-status" class="hint"></p>
 
-    <section class="log">
-      <h2>Worlds visited this session</h2>
-      <ul id="world-log"></ul>
+      <div id="era-picker">
+        <p class="hint">Starting era (locked in once the server exists):</p>
+        <div id="era-cards" class="era-cards"></div>
+      </div>
+
+      <button id="join-btn" disabled>Checking server…</button>
+      <p id="join-error" class="error"></p>
+    </section>
+
+    <!-- Game screen: shown once a server has been joined. -->
+    <section id="game-screen" class="hidden">
+      <header class="hud">
+        <div class="hud-row">
+          <strong id="server-name-label"></strong>
+          <span id="world-name"></span>
+          <span id="world-seed" class="seed"></span>
+        </div>
+        <div class="hud-row">
+          <span id="islands-status">Islands discovered: 0 / 0</span>
+          <span id="players-status">Players online: 1</span>
+        </div>
+        <p class="hint">Sail with arrow keys or WASD. Discover every island to complete the world — together.</p>
+      </header>
+
+      <canvas id="canvas" width="576" height="576"></canvas>
+
+      <section class="log">
+        <h2>Worlds visited this session</h2>
+        <ul id="world-log"></ul>
+      </section>
     </section>
   </div>
 
